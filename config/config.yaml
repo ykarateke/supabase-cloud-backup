@@ -1,0 +1,38 @@
+# Supabase Cloud Backup config
+supabase:
+  project_ref: env:SUPABASE_PROJECT_REF
+  access_token: env:SUPABASE_ACCESS_TOKEN
+  service_role_key: env:SUPABASE_SERVICE_ROLE_KEY
+  db_password: env:SUPABASE_DB_PASSWORD
+  db_user: postgres
+  db_name: postgres
+  db_host: env:SUPABASE_DB_HOST
+  db_port: 5432
+  api_url: https://api.supabase.com
+
+backup:
+  output_dir: ./backups
+  logs_dir: ./logs
+  format: sql            # sql | tar
+  compress: zip          # zip | none
+  retention_days: 7
+  include:
+    db_dump: true
+    schema_only: true
+    policies: true
+    storage: true
+    auth: true
+    edge_functions: true
+    metadata: true
+  storage:
+    buckets: []          # boş bırakılırsa tüm bucket'lar
+    archive_format: tar.gz
+
+notifications:
+  slack_webhook: env:SLACK_WEBHOOK_URL
+  email: null
+
+runtime:
+  dry_run: false
+  concurrency: 1
+  timeout_seconds: 900
